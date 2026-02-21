@@ -1,0 +1,67 @@
+{
+    "ActionSerializedBindings": [
+        {
+            "ActionName": "Submit",
+            "ActionMapName": "UI",
+            "OrBindings": [
+                {
+                    "BindingSlotIndex": 0,
+                    "Name": "null",
+                    "AndBindings": [
+                        {
+                            "BindingPairs": [
+                                {
+                                    "Path": "<Mouse>/leftButton",
+                                    "Groups": "Keyboard&Mouse;Gamepad&Mouse",
+                                    "CompositeName": "null"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "ActionName": "Cancel",
+            "ActionMapName": "UI",
+            "OrBindings": [
+                {
+                    "BindingSlotIndex": 0,
+                    "Name": "null",
+                    "AndBindings": [
+                        {
+                            "BindingPairs": [
+                                {
+                                    "Path": "<Mouse>/rightButton",
+                                    "Groups": "Keyboard&Mouse;Gamepad&Mouse",
+                                    "CompositeName": "null"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "ActionName": "Attack",
+            "ActionMapName": "Battle",
+            "OrBindings": [
+                {
+                    "BindingSlotIndex": 0,
+                    "Name": "null",
+                    "AndBindings": [
+                        {
+                            "BindingPairs": [
+                                {
+                                    "Path": "<Keyboard>/space",
+                                    "Groups": "Keyboard&Mouse",
+                                    "CompositeName": "null"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
