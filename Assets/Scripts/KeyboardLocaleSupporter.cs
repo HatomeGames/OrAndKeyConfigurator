@@ -26,7 +26,7 @@ public class KeyboardLocaleSupporter : MonoBehaviour
     {
         { "equals", "caret" },
         { "quote", "coron" },
-        { "leftBracket", "at" },
+        { "leftBracket", "atmark" },
         { "rightBracket", "leftBracket" },
         { "backslash", "rightBracket" },
         { "OEM2", "backslash" },

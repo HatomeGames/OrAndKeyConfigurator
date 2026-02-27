@@ -609,7 +609,7 @@ MonoBehaviour:
     m_Unicode: 65534
     m_GlyphIndex: 105
     m_Scale: 1
-    m_Name: Keyboard.at
+    m_Name: Keyboard.atmark
   - m_ElementType: 2
     m_Unicode: 65534
     m_GlyphIndex: 106
@@ -619,7 +619,7 @@ MonoBehaviour:
     m_Unicode: 65534
     m_GlyphIndex: 107
     m_Scale: 1
-    m_Name: Keyboard.colon
+    m_Name: Keyboard.coron
   - m_ElementType: 2
     m_Unicode: 65534
     m_GlyphIndex: 108
