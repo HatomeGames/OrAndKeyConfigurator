@@ -56,14 +56,14 @@ public class KeyConfigManager : MonoBehaviour
             OnKeyConfigChanged?.Invoke();
             print("Loaded!");
         }
-        catch (System.Exception)
+        catch (Exception)
         {
             print("Invalid key config data detected. Reverting to default config.");
-            Revert();
+            RevertAll();
         }
     }
 
-    public void Revert()
+    public void RevertAll()
     {
         foreach (var actionSlot in actionSlots.Values)
         {
@@ -89,7 +89,7 @@ public class KeyConfigManager : MonoBehaviour
 
             if (action == null) continue;
 
-            actionSlot.Init(action, StartRebinding, keyboardLocaleSupporter);
+            actionSlot.Init(action, StartRebinding, OnChangeKeyConfig, keyboardLocaleSupporter);
             actionSlots.Add(action, actionSlot);
         }
     }
@@ -135,8 +135,13 @@ public class KeyConfigManager : MonoBehaviour
 
             CleanUpRebindOperation();
 
-            OnKeyConfigChanged?.Invoke();
+            OnChangeKeyConfig();
         }
+    }
+
+    void OnChangeKeyConfig()
+    {
+        OnKeyConfigChanged?.Invoke();
     }
 
     void CleanUpRebindOperation()

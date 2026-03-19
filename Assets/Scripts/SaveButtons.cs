@@ -24,13 +24,13 @@ public class SaveButtons : MonoBehaviour
 
         OnButtonSaveClicked += keyConfigManager.Save;
         OnButtonLoadClicked += keyConfigManager.Load;
-        OnButtonRevertClicked += keyConfigManager.Revert;
+        OnButtonRevertClicked += keyConfigManager.RevertAll;
     }
 
     void OnDestroy()
     {
         OnButtonSaveClicked -= keyConfigManager.Save;
         OnButtonLoadClicked -= keyConfigManager.Load;
-        OnButtonRevertClicked -= keyConfigManager.Revert;
+        OnButtonRevertClicked -= keyConfigManager.RevertAll;
     }
 }

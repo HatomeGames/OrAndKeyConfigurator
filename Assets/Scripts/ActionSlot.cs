@@ -27,6 +27,7 @@ public class ActionSlot : MonoBehaviour
     event Action onButtonRevertClicked;
     event Action onButtonAddClicked;
     Action<BindingSlot> startRebinding;
+    Action onChangeKeyConfig;
     InputAction action;
     public List<BindingSlot> bindingSlots = new();
     ActionSerializedBinding defaultKeyConfig;
@@ -39,13 +40,14 @@ public class ActionSlot : MonoBehaviour
         buttonAdd.onClick.AddListener(() => onButtonAddClicked());
     }
 
-    public void Init(InputAction action, Action<BindingSlot> startRebinding, KeyboardLocaleSupporter keyboardLocaleSupporter)
+    public void Init(InputAction action, Action<BindingSlot> startRebinding, Action onChangeKeyConfig, KeyboardLocaleSupporter keyboardLocaleSupporter)
     {
         if (initialized) return;
         initialized = true;
 
         this.action = action;
         this.startRebinding = startRebinding;
+        this.onChangeKeyConfig = onChangeKeyConfig;
         this.keyboardLocaleSupporter = keyboardLocaleSupporter;
 
         defaultKeyConfig = action.ReadBindings();
@@ -70,6 +72,7 @@ public class ActionSlot : MonoBehaviour
     public void Revert()
     {
         action.WriteBindings(defaultKeyConfig);
+        onChangeKeyConfig();
         RefreshUI();
     }
 
@@ -156,6 +159,8 @@ public class ActionSlot : MonoBehaviour
         action.actionMap.Enable();
         bindingSlots.Remove(bindingSlot);
         Destroy(bindingSlot.gameObject);
+
+        onChangeKeyConfig();
     }
 
     void RefreshUI()
